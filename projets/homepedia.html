@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOMEPEDIA · Sémakia Djaba</title>
+<meta name="description" content="HOMEPEDIA : plateforme Big Data d'aide à la décision immobilière en France : architecture médaillon, Airflow, Spark, FastAPI, Next.js.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="../index.html">Sémakia<span> Djaba</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#approche">Approche</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <a class="breadcrumb" href="../index.html#projets">Retour aux projets</a>
+
+    <div class="type">Big Data · Aide à la décision</div>
+    <h1 class="page-title">HOMEPEDIA : où acheter un bien en France</h1>
+    <p class="page-lead">
+      HOMEPEDIA aide un jeune actif à décider où acheter un bien en France. La
+      difficulté n'est pas le manque de données ouvertes, mais leur lecture : un prix
+      au m² seul ne dit pas si un quartier est abordable au regard des revenus, bien
+      desservi ou équipé. La plateforme croise ces axes et les traduit en une
+      décision, sur une carte interactive et des tableaux de bord.
+    </p>
+    <div class="btn-row page-actions">
+      <a class="btn btn-primary" href="https://91.134.132.149.nip.io/" target="_blank" rel="noopener">Voir le projet</a>
+      <a class="btn btn-ghost icon-github" href="https://github.com/Semakia/HomePedia_Par8" target="_blank" rel="noopener">Voir le code source</a>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Fonctionnalités</h2>
+      <ul class="highlights">
+        <li><strong>Cartographe</strong> : choroplèthe de France coloré par un score de correspondance personnalisé (0 à 100) que l'utilisateur pondère lui-même (budget / transport / services / jeunes actifs), 6 modes de lecture et un calque des gares.</li>
+        <li><strong>Fiche commune</strong> : score détaillé, surface atteignable avec le budget saisi, tendance de prix, transport, équipements, pyramide d'âge ; drill-down aux arrondissements pour Paris, Lyon et Marseille.</li>
+        <li><strong>Statistiques</strong> : 7 graphiques (prix mensuel et annuel, types de biens, profil de population, services, radar de correspondance).</li>
+        <li><strong>Tableau comparatif</strong> triable et exportable des arrondissements.</li>
+        <li><strong>Analyse textuelle</strong> : synthèse rédigée par un moteur à règles, déterministe et explicable, sans LLM.</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Architecture &amp; données</h2>
+      <p>
+        Le projet est bâti sur une <strong>architecture médaillon</strong> (Bronze → Silver → Gold)
+        orchestrée par Apache Airflow : les données brutes sont ingérées dans la
+        couche Bronze sur un stockage objet S3, nettoyées par des jobs Spark vers la
+        couche Silver (format Parquet), puis agrégées dans une couche Gold
+        PostgreSQL. Un cache Redis (pré-calculs et synchronisation planifiée) sert
+        les lectures à faible latence de l'API FastAPI, consommée par le front
+        Next.js.
+      </p>
+      <p>Quatre domaines de données ouvertes sont agrégés dans la couche Gold :</p>
+      <ul class="highlights">
+        <li>Prix &amp; abordabilité : DVF (Etalab) croisé avec les revenus FiLoSoFi (INSEE)</li>
+        <li>Démographie : Recensement INSEE</li>
+        <li>Transport : Gares SNCF (open data)</li>
+        <li>Services &amp; commerces : Équipements BPE (INSEE)</li>
+      </ul>
+      <p>Le tout est conteneurisé et déployé sur Google Cloud et OVHcloud.</p>
+      <figure class="figure">
+        <a href="../img/data_flow.png" target="_blank" rel="noopener">
+          <img src="../img/data_flow.png" alt="Diagramme de flux de données HOMEPEDIA : sources ouvertes (Mapbox, SNCF, INSEE), couches Bronze et Silver sur AWS S3 traitées par des jobs Spark, couche Gold PostgreSQL, cache Redis, API FastAPI et frontend Next.js, le tout orchestré par Apache Airflow">
+        </a>
+        <figcaption>Flux de données de la plateforme (cliquer pour agrandir).</figcaption>
+      </figure>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Environnement technique</h2>
+      <div class="badges">
+        <img src="https://img.shields.io/badge/Python-3776AB?logo=python&amp;logoColor=white" alt="Python">
+        <img src="https://img.shields.io/badge/Apache%20Airflow-017CEE?logo=apacheairflow&amp;logoColor=white" alt="Apache Airflow">
+        <img src="https://img.shields.io/badge/Apache%20Spark-E25A1C?logo=apachespark&amp;logoColor=white" alt="Apache Spark">
+        <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI">
+        <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&amp;logoColor=white" alt="Next.js">
+        <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&amp;logoColor=white" alt="PostgreSQL">
+        <img src="https://img.shields.io/badge/Redis-DC382D?logo=redis&amp;logoColor=white" alt="Redis">
+        <img src="https://img.shields.io/badge/AWS%20S3-569A31?logo=amazons3&amp;logoColor=white" alt="AWS S3">
+        <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&amp;logoColor=white" alt="Docker">
+        <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?logo=googlecloud&amp;logoColor=white" alt="Google Cloud">
+        <img src="https://img.shields.io/badge/OVHcloud-123F6D?logo=ovh&amp;logoColor=white" alt="OVHcloud">
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 · Portfolio Data Engineer. Construit à la main, sans framework, déployable partout.
+  </div>
+</footer>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

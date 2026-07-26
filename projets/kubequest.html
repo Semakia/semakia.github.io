@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KubeQuest · Sémakia Djaba</title>
+<meta name="description" content="KubeQuest : déploiement production-grade d'une application Laravel sur Kubernetes : PostgreSQL HA, TLS Let's Encrypt, pipeline GitLab CI/CD DevSecOps.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="../index.html">Sémakia<span> Djaba</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#approche">Approche</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <a class="breadcrumb" href="../index.html#projets">Retour aux projets</a>
+
+    <div class="type">Cloud · Kubernetes</div>
+    <h1 class="page-title">KubeQuest : plateforme cloud-native</h1>
+    <p class="page-lead">
+      Déploiement production-grade d'une application Laravel sur un cluster
+      Kubernetes, avec toutes les pratiques d'exploitation d'un environnement de
+      production : haute disponibilité de la base de données, exposition publique en
+      TLS, versioning sémantique automatique et pipeline CI/CD orienté DevSecOps.
+    </p>
+    <div class="btn-row page-actions">
+      <a class="btn btn-primary" href="https://kubi-epi.duckdns.org/" target="_blank" rel="noopener">Voir le projet</a>
+      <a class="btn btn-ghost icon-gitlab" href="https://gitlab.com/Makroy12/t-clo-902-kubequest" target="_blank" rel="noopener">Voir le code source</a>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Points clés</h2>
+      <ul class="highlights">
+        <li>PostgreSQL en <strong>haute disponibilité</strong>, documenté et testé.</li>
+        <li>Exposition publique via nginx-ingress, certificats <strong>TLS Let's Encrypt</strong> gérés par cert-manager, DNS dynamique DuckDNS.</li>
+        <li>Secrets chiffrés avec sealed-secrets, contrôle d'accès RBAC.</li>
+        <li>Stratégie de sauvegarde formalisée et documentée (BACKUP-STRATEGY).</li>
+        <li>Versioning sémantique automatique et changelog maintenu.</li>
+        <li>Vérifications post-déploiement automatisées : ingress, base de données, endpoint HTTPS.</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Pipeline DevSecOps</h2>
+      <p>
+        Le pipeline GitLab CI/CD couvre l'ensemble du cycle : lint, scans de
+        sécurité (Trivy), build des images, déploiement de la plateforme
+        (nginx-ingress, cert-manager, RBAC), déploiement applicatif par
+        environnement (staging via tag dédié), puis vérifications d'exploitation.
+        L'infrastructure est entièrement décrite en code.
+      </p>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Environnement technique</h2>
+      <div class="badges">
+        <img src="https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&amp;logoColor=white" alt="Kubernetes">
+        <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&amp;logoColor=white" alt="Docker">
+        <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&amp;logoColor=white" alt="PostgreSQL">
+        <img src="https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?logo=gitlab&amp;logoColor=white" alt="GitLab CI/CD">
+        <img src="https://img.shields.io/badge/IaC-555555" alt="Infrastructure as Code">
+        <img src="https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&amp;logoColor=white" alt="Laravel">
+        <img src="https://img.shields.io/badge/AWS-232F3E?logo=amazonwebservices&amp;logoColor=white" alt="AWS">
+        <img src="https://img.shields.io/badge/Let's%20Encrypt-003A70?logo=letsencrypt&amp;logoColor=white" alt="Let's Encrypt">
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 · Portfolio Data Engineer. Construit à la main, sans framework, déployable partout.
+  </div>
+</footer>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrypTal · Sémakia Djaba</title>
+<meta name="description" content="CrypTal : plateforme d'analytics crypto en temps réel : pipeline streaming Kafka, FastAPI, Next.js, PostgreSQL.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="../index.html">Sémakia<span> Djaba</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#approche">Approche</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <a class="breadcrumb" href="../index.html#projets">Retour aux projets</a>
+
+    <div class="type">Streaming temps réel</div>
+    <h1 class="page-title">CrypTal : analytics crypto en temps réel</h1>
+    <p class="page-lead">
+      Application full-stack de collecte et d'analyse continue de cryptomonnaies :
+      les prix sont collectés en continu depuis l'API CoinGecko, transitent par un
+      pipeline de streaming Kafka, alimentent PostgreSQL et sont restitués dans un
+      dashboard interactif avec des métriques financières avancées.
+    </p>
+    <div class="btn-row page-actions">
+      <!-- TODO: remplacer # par l'URL de la démo CrypTal en ligne -->
+      <a class="btn btn-primary" href="https://t-data-901-crypto.vercel.app/" target="_blank" rel="noopener">Voir le projet</a>
+      <a class="btn btn-ghost icon-github" href="https://github.com/Semakia/t-data-901-crypto_viz" target="_blank" rel="noopener">Voir le code source</a>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Fonctionnalités</h2>
+      <ul class="highlights">
+        <li>Suivi de prix en temps réel : Bitcoin, Ethereum, BNB, Solana, Hyperliquid…</li>
+        <li>Métriques financières avancées : volatilité, ratio de Sharpe, drawdown, corrélations entre actifs.</li>
+        <li>Simulateur d'investissement avec calcul de P&amp;L.</li>
+        <li>Graphiques interactifs avec rafraîchissement automatique toutes les 60 secondes.</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Architecture</h2>
+      <p>
+        Le cœur du projet est un <strong>pipeline de streaming Kafka</strong> : un producteur
+        interroge l'API CoinGecko et publie les cotations dans le broker ; un
+        consommateur les valide et les écrit dans une couche Bronze PostgreSQL
+        (hébergée sur Neon). Une API FastAPI calcule les métriques d'analyse à la
+        demande et les expose au dashboard Next.js.
+      </p>
+      <ul class="highlights">
+        <li>CoinGecko API → Kafka producer → broker → Kafka consumer → PostgreSQL</li>
+        <li>API d'analytics FastAPI (documentation OpenAPI incluse)</li>
+        <li>Dashboard Next.js consommant l'API</li>
+        <li>L'ensemble est conteneurisé et lancé via Docker Compose</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Environnement technique</h2>
+      <div class="badges">
+        <img src="https://img.shields.io/badge/Python-3776AB?logo=python&amp;logoColor=white" alt="Python">
+        <img src="https://img.shields.io/badge/Apache%20Kafka-231F20?logo=apachekafka&amp;logoColor=white" alt="Apache Kafka">
+        <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI">
+        <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&amp;logoColor=white" alt="Next.js">
+        <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&amp;logoColor=white" alt="PostgreSQL">
+        <img src="https://img.shields.io/badge/Neon-00E599?logo=neon&amp;logoColor=black" alt="Neon">
+        <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?logo=docker&amp;logoColor=white" alt="Docker Compose">
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 · Portfolio Data Engineer. Construit à la main, sans framework, déployable partout.
+  </div>
+</footer>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

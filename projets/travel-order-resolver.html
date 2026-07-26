@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Order Resolver · Sémakia Djaba</title>
+<meta name="description" content="Travel Order Resolver : extraction d'intentions de voyage en langage naturel (spaCy, CamemBERT) et routage ferroviaire optimal sur GTFS (Dijkstra, A*).">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="../index.html">Sémakia<span> Djaba</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#approche">Approche</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <a class="breadcrumb" href="../index.html#projets">Retour aux projets</a>
+
+    <div class="type">NLP · Optimisation de graphe</div>
+    <h1 class="page-title">Travel Order Resolver : NLP + Routage SNCF</h1>
+    <p class="page-lead">
+      Un pipeline complet qui comprend une demande de voyage exprimée en langage
+      naturel (« je veux aller de Paris à Lyon demain matin ») et propose
+      l'itinéraire ferroviaire optimal : extraction des villes de départ et d'arrivée
+      par NLP, puis calcul du trajet sur le graphe des données GTFS.
+    </p>
+    <div class="btn-row page-actions">
+      <a class="btn btn-ghost icon-github" href="https://github.com/Semakia" target="_blank" rel="noopener">Voir le code source</a>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Démarche NLP</h2>
+      <p>
+        Trois approches d'extraction d'entités (NER) sont comparées rigoureusement,
+        avec les mêmes métriques : une baseline à règles, un modèle spaCy fine-tuné
+        et un modèle CamemBERT. L'évaluation mesure l'exact match des trajets, la
+        précision/rappel/F1 sur la validité des demandes.
+      </p>
+      <ul class="highlights">
+        <li>Dataset généré robuste : splits train / val / test stricts, ensembles de villes disjoints, familles de templates disjointes, aucun doublon.</li>
+        <li>Couverture du bruit réel : style SMS, fautes de frappe, variations de casse, demandes invalides hors domaine.</li>
+        <li>Entraînement spaCy documenté : mini-batches, learning rate explicite, checkpoint du meilleur modèle.</li>
+        <li>Scripts d'expérimentation reproductibles : métriques, temps d'exécution, analyse qualitative des erreurs.</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Routage ferroviaire</h2>
+      <p>
+        Les villes extraites sont ensuite reliées par un moteur de routage type SNCF
+        opérant sur les données GTFS : les algorithmes <strong>Dijkstra</strong> et
+        <strong>A*</strong> calculent l'itinéraire optimal sur le graphe des gares et
+        des liaisons, et un pont relie la sortie du NLP à l'entrée du routeur.
+      </p>
+    </div>
+
+    <div class="page-section">
+      <h2 class="section-title">Environnement technique</h2>
+      <div class="badges">
+        <img src="https://img.shields.io/badge/Python-3776AB?logo=python&amp;logoColor=white" alt="Python">
+        <img src="https://img.shields.io/badge/spaCy-09A3D5?logo=spacy&amp;logoColor=white" alt="spaCy">
+        <img src="https://img.shields.io/badge/CamemBERT-FFD21E?logo=huggingface&amp;logoColor=black" alt="CamemBERT">
+        <img src="https://img.shields.io/badge/Transformers-FF9D00?logo=huggingface&amp;logoColor=white" alt="Transformers">
+        <img src="https://img.shields.io/badge/GTFS-555555" alt="GTFS">
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 · Portfolio Data Engineer. Construit à la main, sans framework, déployable partout.
+  </div>
+</footer>
+
+<script src="../main.js" defer></script>
+</body>
+</html>
