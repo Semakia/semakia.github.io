@@ -64,6 +64,12 @@
         <li>Dashboard Next.js consommant l'API</li>
         <li>L'ensemble est conteneurisé et lancé via Docker Compose</li>
       </ul>
+      <figure class="figure">
+        <a href="../img/crypto_viz_archi.png" target="_blank" rel="noopener">
+          <img src="../img/crypto_viz_archi.png" alt="Architecture CrypTal : web scraper (APIs financières → Kafka connect → topics Kafka market ticks / market news → couche Bronze), analytics builder (jobs Spark streaming → couche Silver → Analytics Calculator Python), API FastAPI, et interface Next.js affichant graphiques et courbes">
+        </a>
+        <figcaption>Architecture de la plateforme (cliquer pour agrandir).</figcaption>
+      </figure>
     </div>
 
     <div class="page-section">
