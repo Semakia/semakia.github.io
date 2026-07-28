@@ -73,6 +73,23 @@
     </div>
 
     <div class="page-section">
+      <h2 class="section-title">Qualité &amp; gouvernance des données</h2>
+      <p>
+        Sur un flux temps réel, une donnée corrompue se propage vite jusqu'aux
+        métriques financières. J'ai donc mis en place la qualité à <strong>deux
+        niveaux</strong> : au fil de l'eau à l'ingestion, puis en barrière avant
+        exposition.
+      </p>
+      <ul class="highlights">
+        <li><strong>Validation à l'ingestion (Bronze)</strong> : chaque message Kafka est contrôlé avant insertion — format du <code>coin_id</code>, prix strictement positif et fini (exclusion des NaN/inf), bornes de plausibilité sur la variation 24 h, timestamp parseable et non situé dans le futur (tolérance d'horloge d'1 h).</li>
+        <li><strong>Dead-letter queue</strong> : les messages invalides ne sont pas perdus mais écartés vers une table <code>crypto_prices_rejected</code> (payload + raisons du rejet + horodatage), et les doublons sont ignorés — le flux ne casse jamais et les rejets restent analysables.</li>
+        <li><strong>Quality gate dataset (Silver &amp; Gold)</strong> : une tâche Airflow <code>data_quality_check</code>, exécutée après le build Gold, mesure en SQL le volume, les prix nuls ou négatifs, le nombre de cryptos et les doublons <code>(coin_id, time_bucket)</code>.</li>
+        <li><strong>Deux sévérités</strong> : un contrôle <em>ERROR</em> (données invalides qui nourriraient l'API) fait échouer le gate ; un <em>WARN</em> comme la fraîcheur est seulement signalé. Les seuils sont configurables (nombre minimal de cryptos, ancienneté maximale).</li>
+        <li><strong>Logique testable</strong> : validation et évaluation des seuils sont des fonctions pures, sans dépendance base ou Kafka, couvertes par des tests unitaires dédiés.</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
       <h2 class="section-title">Environnement technique</h2>
       <div class="badges">
         <img src="https://img.shields.io/badge/Python-3776AB?logo=python&amp;logoColor=white" alt="Python">

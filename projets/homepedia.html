@@ -78,6 +78,23 @@
     </div>
 
     <div class="page-section">
+      <h2 class="section-title">Qualité &amp; gouvernance des données</h2>
+      <p>
+        Plutôt que de dépendre d'un outil tiers, j'ai développé un <strong>moteur de
+        qualité de données déclaratif</strong> : les règles sont écrites en YAML (un
+        fichier par domaine Gold) et évaluées sur Spark, ce qui rend les contrôles
+        versionnés, lisibles et faciles à faire évoluer sans toucher au code.
+      </p>
+      <ul class="highlights">
+        <li><strong>6 types de contrôles</strong> : volume, complétude, plage de valeurs, ensemble autorisé, format (regex) et unicité — chacun exprimé comme « métrique observée vs seuil ».</li>
+        <li><strong>Quality gate à deux niveaux</strong> : une règle <em>critical</em> fait échouer la tâche Airflow et bloque la publication ; une règle <em>warning</em> est seulement journalisée.</li>
+        <li><strong>Validation de ce qui est réellement servi</strong> : les contrôles tournent sur la couche Gold PostgreSQL exposée (via JDBC), donc ils valident exactement ce que consomme l'API — pas une copie intermédiaire.</li>
+        <li><strong>Règles métier concrètes</strong> : unicité de la clé primaire (<code>code_commune</code>, <code>year</code>), complétude 100 % des colonnes d'identité, format des codes INSEE en regex (Corse 2A/2B gérée), prix au m² borné à une plage plausible, classes d'abordabilité restreintes à leurs valeurs autorisées.</li>
+        <li><strong>Auditabilité</strong> : chaque exécution produit un rapport JSON horodaté persisté sur S3, qui trace l'historique de la qualité par jeu de données.</li>
+      </ul>
+    </div>
+
+    <div class="page-section">
       <h2 class="section-title">Environnement technique</h2>
       <div class="badges">
         <img src="https://img.shields.io/badge/Python-3776AB?logo=python&amp;logoColor=white" alt="Python">
